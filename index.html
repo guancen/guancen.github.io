@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IPTV WatchParty 單檔版（聊天室 + 頻道列表）</title>
+
+<style>
+
+body { font-family: sans-serif;
+    margin:0;
+    display:flex;
+    flex-direction: column; /* 改為垂直排列 */
+    height:100vh; }
+	
+#videoBox {    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000; }
+video { width:90%; max-width:700px; }
+
+#left { width: 2000px; background:#111; color:white; padding:10px; overflow-y:auto; width: 100%;      /* 橫向填滿 */
+    background:#111;
+    color:white;
+    padding:10px;
+    overflow-y:auto; }
+#left h3 { margin-top:0; }
+.channel { padding:8px; margin:5px 0; background:#222; cursor:pointer; border-radius:6px; }
+.channel:hover { background:#333; }
+
+
+
+</style>
+</head>
+<body>
+
+
+  <div id="videoBox">
+    <video id="v" controls></video><br>
+  </div>  
+
+
+
+
+<div id="left">
+  <h3>頻道列表</h3>
+  <!-- 頻道可自行增加 -->
+  <div class="channel" onclick="playUrl('http://217.142.250.95:1234/output/民視.m3u8')">民視</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/min-shi-tai-wan-4.ctv')">民視臺灣台</div>
+  <div class="channel" onclick="playUrl('http://217.142.250.95:1234/output/台視.m3u8')">台視</div>
+  <div class="channel" onclick="playUrl('http://217.142.250.95:1234/output/中視.m3u8')">中視</div>
+  <div class="channel" onclick="playUrl('http://217.142.250.95:1234/output/華視.m3u8')">華視</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/gong-shi-6.ctv')">公視HD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/gong-shi-tai-yu-2.ctv')">公視臺語臺</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/e28ca356f4fb097cb0a9a4d66557f67d2e74bf49cef27d8f7c2f7bc6995fc6b3.m3u8')">大愛電視臺</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/da-ai-er-1.ctv')">大愛二臺</div>
+  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/min-shi-xin-wen---wj-2.m3u8')">民視新聞</div>
+  <div class="channel" onclick="playUrl('https://tzh911.qzz.io/play-smt.php?id=zhongshinews_twn')">中視新聞</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/zhong-tian-ya-zhou-8.ctv')">中天新聞</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/tvbsxin-wen---wj-1.m3u8')">TVBS新聞HD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/dong-sen-xin-wen---wj-1.m3u8')">東森新聞臺</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/huan-yu-xin-wen-2.ctv')">寰宇新聞FHD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/nian-dai-xin-wen-6.ctv')">年代新聞HD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/fei-fan-xin-wen-5.ctv')">非凡新聞HD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/dong-sen-cai-jing-xin-wen-5.ctv')">東森財經新聞</div>
+  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/eye-tvlu-you---wj-2.m3u8')">EYE TV旅遊</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/ya-zhou-lu-you-3.ctv')">亞洲旅遊臺</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/love-nature--wj-2.m3u8')">Love Nature</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/jing-tian-qia-tong-1.ctv')">靖天卡通</div>
+  
+  
+
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/san-li-xi-ju-3.ctv')">三立戲劇</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/ba-da-xi-ju-6.ctv')">八大戲劇HD</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/dong-sen-xi-ju-4.ctv')">東森戲劇</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/long-hua-xi-ju-4.ctv')">龍華戲劇</div>
+  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/san-li-zong-he-1.ctv')">三立綜合</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/wei-lai-zong-he-5.ctv')">緯來綜合</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/ba-da-zong-he-4.ctv')">八大綜合</div>  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/san-li-tai-wan-1.ctv')">三立臺灣台</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/zhong-tian-yu-le-2.ctv')">中天娛樂HD</div>  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/zhong-tian-zong-he-3.ctv')">中天綜合HD</div>
+
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/dong-sen-yang-pian-4.ctv')">東森洋片</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/dong-sen-dian-ying-4.ctv')">東森電影</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/wei-lai-dian-ying-4.ctv')">緯來電影</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/tai-shi-zong-he-2.ctv')">臺視綜合</div>
+  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/long-hua-ou-xiang-4.ctv')">龍華偶像</div>  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/wei-lai-ri-ben-1.ctv')">緯來日本</div>
+    
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/huan-yu-cai-jing-3.ctv')">信吉</div>
+  <div class="channel" onclick="playUrl('https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8')">人間衛視</div>
+  <div class="channel" onclick="playUrl('https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8')">唯心電視</div>
+  <div class="channel" onclick="playUrl('https://live.streamingfast.net/osmflivech1.m3u8')">GOOD TV CH1</div>
+  <div class="channel" onclick="playUrl('https://live.streamingfast.net/osmflivech2.m3u8')">GOOD TV CH2</div>
+  
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/elta-1--wj-1.m3u8')">ELTA體育1</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/elta-2--wj-3.m3u8')">ELTA體育2</div> 
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/elta-4--wj-4.m3u8')">ELTA體育4</div>   
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/012a1900f91e73ba1a44046dcda5131837d3ba0598f754aa6ba7fa2eba6a700e.m3u8')">博斯運動2</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/bo-si-wu-xian-3.ctv')">博斯無限</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/bo-si-wang-qiu-4.ctv')">博斯網球</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/bo-si-yun-dong-yi-4.ctv')">博斯運動1</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/bo-si-yun-dong-er-1.ctv')">博斯運動2</div>
+  <div class="channel" onclick="playUrl('https://stream1.freetv.fun/bo-si-gao-qiu-er-3.ctv')">博斯高球2</div>
+  
+</div>
+
+
+
+<script>
+/* 單檔 WatchParty - 使用 BroadcastChannel 做同步 */
+const ROOM = "iptv_watchparty_v2";
+const bc = new BroadcastChannel(ROOM);
+
+/* 接收廣播訊息 */
+bc.onmessage = e => {
+    const d = e.data;
+    if (d.type === "play") {
+        playVideo(d.url, false);
+    }    
+};
+
+function playUrl(url){ playVideo(url, true); }
+
+function playVideo(url, sync){
+    const v = document.getElementById("v");
+    v.src = url;
+    v.play();
+
+    if(sync){
+        bc.postMessage({ type:"play", url });
+    }
+}
+
+
+
+
+</script>
+
+</body>
+</html>
